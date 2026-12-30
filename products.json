@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Example Amazon item \u2014 replace this",
+    "url": "https://www.amazon.com/dp/REPLACE_ME",
+    "target_price": 1.0
+  },
+  {
+    "name": "Example Home Depot item \u2014 replace this",
+    "url": "https://www.homedepot.com/p/REPLACE_ME",
+    "target_price": 1.0
+  },
+  {
+    "name": "Example Target item \u2014 replace this",
+    "url": "https://www.target.com/p/REPLACE_ME",
+    "target_price": 1.0
+  }
+]

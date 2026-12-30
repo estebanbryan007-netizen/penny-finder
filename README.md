@@ -1,34 +1,20 @@
-# Penny Finder Free
+# Penny Finder — free scheduled price checker
 
-## Cost
-$0 in API fees. No paid API key, subscription, or retailer login is needed.
+This project checks **product URLs you add** for Amazon, Home Depot, and Target. It reads prices exposed in the product page's structured data or metadata, remembers the last price, and can send Telegram alerts for a target price or a price drop.
 
-## What it does
-- Keeps a local watchlist for Amazon, Home Depot, and Target.
-- Stores product URLs and a target price.
-- Lets you record the current price you see on the retailer page.
-- Flags prices at or below your target (default $0.01).
-- Saves a local price history.
+## Important limits
+- This checks the exact product URLs you provide. It does **not** discover every penny item or clearance item across the stores.
+- Retailers can block automated requests, change page markup, show location-specific prices, or hide prices. A failed/unknown price is not proof an item is unavailable.
+- The GitHub Actions schedule is approximately every 15 minutes; scheduled runs can be delayed. It is not instant or guaranteed.
+- Do not use this to bypass retailer access controls. If a page blocks requests, remove it or check it manually.
 
-## Honest limitation
-This is a free manual price tracker, not a live automatic scanner. Retailers do not provide unrestricted free public APIs for all product prices and local inventory, and automated scraping can be blocked or violate site terms. This version therefore does not claim to check live prices in the background or verify store stock.
+## Free setup
+1. Create a free GitHub account and a **public** repository named `penny-finder`.
+2. Upload all files and folders from this project, keeping `.github/workflows/scan.yml` in that exact folder.
+3. Edit `products.json`. Replace each example URL with a real product page URL. Set `target_price` to the price that should trigger an alert (use `1.00` for a penny/near-free alert).
+4. For Telegram alerts, create a bot with Telegram's official **@BotFather**, copy its bot token, and get your chat ID by messaging the bot and using Telegram's bot updates method. Add both as GitHub repository Actions secrets named `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+5. In the repository, open **Actions** and enable workflows. Choose **Penny Finder live scan** and click **Run workflow** to test it.
+6. Leave the workflow enabled. It will attempt scheduled scans about every 15 minutes.
 
-## Run on a computer
-1. Install Python 3.10 or newer.
-2. Extract this ZIP and open a terminal in the folder.
-3. Run:
-
-```bash
-python -m venv .venv
-# macOS/Linux:
-source .venv/bin/activate
-# Windows PowerShell:
-# .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-4. Open the local URL printed by Streamlit (usually http://localhost:8501).
-
-## iPhone
-The app is not hosted publicly by this ZIP. To use it on an iPhone, it must be deployed to a hosting service or run on a computer on the same network. Hosting may have limits and may not keep the app awake. The ZIP itself is free.
+## Safety
+Keep the Telegram token private. Never paste it into `products.json` or public code. Start with one or two product URLs and check the logged result before relying on alerts.
